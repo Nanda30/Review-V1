@@ -1,0 +1,88 @@
+import { LayoutDefinition } from '../types/customizer';
+
+export const LAYOUT_DEFINITIONS: LayoutDefinition[] = [
+  {
+    id: 'google-stars',
+    name: 'Google Style (Bintang 5)',
+    badge: 'Populer',
+    description: 'Header Google Review, QR tengah rapi, nama toko & 5 bintang emas.',
+    recommendedFrame: 'google-four-color',
+  },
+  {
+    id: 'top-qr-modern',
+    name: 'Top QR Modern',
+    badge: 'Tegas',
+    description: 'Judul besar di atas, kotak QR kontras tinggi & pita CTA gelap.',
+    recommendedFrame: 'none',
+  },
+  {
+    id: 'minimalist-card',
+    name: 'Minimalis Kartu Bisnis',
+    badge: 'Bersih',
+    description: 'Tipografi rapi dengan ruang lega untuk meja kasir modern.',
+    recommendedFrame: 'solid',
+  },
+  {
+    id: 'clean-standard',
+    name: 'Standar Bersih',
+    badge: 'Klasik',
+    description: 'Susunan seimbang dengan badge ulasan & blok QR berbingkai.',
+    recommendedFrame: 'solid',
+  },
+  {
+    id: 'compact-badge',
+    name: 'Compact Badge',
+    badge: 'Stiker',
+    description: 'Header melengkung penuh warna dengan label scan menonjol.',
+    recommendedFrame: 'none',
+  },
+  {
+    id: 'capsule-pill',
+    name: 'Kapsul Modern',
+    badge: 'Unik',
+    description: 'Kartu bergaya kapsul membulat dengan aksen pill di atas & bawah.',
+    recommendedFrame: 'solid',
+  },
+  {
+    id: 'geometric-elegant',
+    name: 'Viewfinder Scan',
+    badge: 'Fokus',
+    description: 'Sudut bidik kamera (viewfinder) mengelilingi QR Code.',
+    recommendedFrame: 'none',
+  },
+  {
+    id: 'modern-asymmetric',
+    name: 'Modern Asimetris',
+    badge: 'Kontras',
+    description: 'Split warna dua blok dengan header aksen miring yang dinamis.',
+    recommendedFrame: 'none',
+  },
+  {
+    id: 'certificate-classic',
+    name: 'Gaya Sertifikat',
+    badge: 'Resmi',
+    description: 'Bingkai ganda klasik bergaya piagam terverifikasi untuk resto & klinik.',
+    recommendedFrame: 'double',
+  },
+  {
+    id: 'acrylic-arch',
+    name: 'Stand Akrilik Arch',
+    badge: 'Estetik',
+    description: 'Siluet lengkung atas ala table tent akrilik dengan alas bawah.',
+    recommendedFrame: 'none',
+  },
+  {
+    id: 'ticket-coupon',
+    name: 'Kupon / Tiket Review',
+    badge: 'Kreatif',
+    description: 'Potongan tiket samping dan garis sobek putus-putus yang menarik.',
+    recommendedFrame: 'solid',
+  },
+  {
+    id: 'table-horizontal',
+    name: 'Stiker Meja Horizontal',
+    badge: 'Landscape',
+    description: 'Format mendatar 2 kolom ideal untuk ditempel di meja atau etalase.',
+    recommendedFrame: 'cutline',
+  },
+];
