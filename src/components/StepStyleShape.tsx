@@ -99,7 +99,7 @@ export const StepStyleShape: React.FC<StepStyleShapeProps> = ({
   return (
     <section className="bg-white/95 rounded-3xl border border-violet-100/90 shadow-[0_8px_30px_rgb(15,23,42,0.04)] overflow-hidden">
       {/* Header Wash */}
-      <div className="bg-gradient-to-r from-violet-50/80 via-fuchsia-50/40 to-transparent px-5 sm:px-6 py-4 border-b border-slate-100">
+      <div className="bg-gradient-to-r from-violet-50/80 via-fuchsia-50/40 to-transparent px-4 sm:px-6 py-3.5 sm:py-4 border-b border-slate-100">
         <div className="flex items-center gap-3">
           <span className="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-gradient-to-br from-violet-600 to-fuchsia-600 text-white text-xs font-extrabold shadow-sm shadow-violet-500/25">
             2
@@ -115,7 +115,7 @@ export const StepStyleShape: React.FC<StepStyleShapeProps> = ({
         </div>
       </div>
 
-      <div className="p-5 sm:p-6 space-y-6">
+      <div className="p-4 sm:p-6 space-y-6">
         {/* Layout Structure */}
         <div className="space-y-2.5">
           <div className="flex items-center justify-between">
@@ -128,7 +128,7 @@ export const StepStyleShape: React.FC<StepStyleShapeProps> = ({
             </span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <div className="grid grid-cols-2 gap-2">
             {LAYOUT_DEFINITIONS.map((layout, idx) => {
               const isActive = config.layoutId === layout.id;
               return (
@@ -136,18 +136,18 @@ export const StepStyleShape: React.FC<StepStyleShapeProps> = ({
                   key={layout.id}
                   type="button"
                   onClick={() => onUpdate({ layoutId: layout.id })}
-                  className={`group flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl border text-left transition-all cursor-pointer ${
+                  className={`group flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 sm:gap-2 min-h-[48px] px-2.5 sm:px-3.5 py-2.5 rounded-xl border text-left transition-all cursor-pointer ${
                     isActive
                       ? 'bg-gradient-to-r from-indigo-600 to-violet-600 border-transparent text-white shadow-md shadow-indigo-500/20'
                       : 'bg-white border-slate-200/85 text-slate-700 hover:border-indigo-300 hover:bg-indigo-50/30'
                   }`}
                   title={layout.description}
                 >
-                  <span className="text-xs font-semibold truncate">
+                  <span className="text-[11.5px] sm:text-xs font-semibold leading-snug line-clamp-2 sm:truncate">
                     {layout.name}
                   </span>
                   <span
-                    className={`text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${
+                    className={`self-start sm:self-auto text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${
                       isActive
                         ? 'bg-white/20 text-white'
                         : LAYOUT_BADGE_COLORS[idx % LAYOUT_BADGE_COLORS.length]
@@ -184,7 +184,7 @@ export const StepStyleShape: React.FC<StepStyleShapeProps> = ({
                   key={palette.id}
                   type="button"
                   onClick={() => handleSelectPalette(palette.id)}
-                  className={`flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl border text-left transition-all cursor-pointer ${
+                  className={`flex items-center justify-between gap-2 min-h-[44px] px-2.5 sm:px-3 py-2.5 rounded-xl border text-left transition-all cursor-pointer ${
                     isActive
                       ? 'bg-indigo-50/70 border-indigo-500 ring-2 ring-indigo-500/20 text-indigo-950 font-bold'
                       : 'bg-white border-slate-200/85 text-slate-700 hover:border-slate-300 hover:shadow-2xs'

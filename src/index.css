@@ -20,6 +20,16 @@
   background-size: 18px 18px;
 }
 
+/* Hide scrollbars on horizontal mobile swipe strips */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 /* Custom thin scrollbars for long selector lists */
 .custom-scrollbar::-webkit-scrollbar {
   width: 6px;

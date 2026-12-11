@@ -1,5 +1,16 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { CheckCircle2, Download, Eye, Info, QrCode, X, XCircle } from 'lucide-react';
+import {
+  CheckCircle2,
+  Download,
+  Eye,
+  Info,
+  Loader2,
+  Palette,
+  Pencil,
+  QrCode,
+  X,
+  XCircle,
+} from 'lucide-react';
 import {
   CustomizerConfig,
   ExportScale,
@@ -12,7 +23,7 @@ import { parseGoogleReviewInput } from './utils/placeId';
 import { generateQrDataUrl } from './utils/qrGenerator';
 import { exportCardToPng } from './utils/exportPng';
 import { Header } from './components/Header';
-import { EditorPanel } from './components/EditorPanel';
+import { EditorPanel, MobileTab } from './components/EditorPanel';
 import { PreviewPanel } from './components/PreviewPanel';
 import { PlaceIdGuideModal } from './components/PlaceIdGuideModal';
 
@@ -52,6 +63,7 @@ export function App() {
   const [exportError, setExportError] = useState<string | null>(null);
   const [isGuideOpen, setIsGuideOpen] = useState(false);
   const [toast, setToast] = useState<ToastState | null>(null);
+  const [mobileTab, setMobileTab] = useState<MobileTab>('content');
 
   const cardRef = useRef<HTMLDivElement>(null);
 
@@ -140,6 +152,11 @@ export function App() {
     showToast('info', 'Pengaturan dikembalikan ke bawaan awal.');
   };
 
+  const handleSwitchMobileTab = (tab: MobileTab) => {
+    setMobileTab(tab);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const activeQrDataUrl =
     config.qrMode === 'auto' ? autoQrDataUrl : config.uploadedQrDataUrl;
 
@@ -195,12 +212,6 @@ export function App() {
     }
   };
 
-  const scrollToPreview = () => {
-    document
-      .getElementById('live-preview-section')
-      ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
-
   return (
     <div className="min-h-screen flex flex-col studio-app-bg text-slate-900">
       <Header
@@ -209,20 +220,87 @@ export function App() {
         onReset={handleReset}
       />
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7 pb-24 md:pb-8">
+      {/* Mobile-only Sticky 3-Tab Studio Navigation (< 768px) */}
+      <nav
+        aria-label="Navigasi Editor Mobile"
+        className="md:hidden sticky top-[58px] z-20 bg-white/95 backdrop-blur-md border-b border-indigo-100/80 px-3 py-2"
+      >
+        <div className="grid grid-cols-3 gap-1.5 p-1 bg-slate-100/90 rounded-2xl border border-slate-200/70">
+          <button
+            type="button"
+            onClick={() => handleSwitchMobileTab('content')}
+            className={`flex items-center justify-center gap-1.5 min-h-[40px] px-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+              mobileTab === 'content'
+                ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-xs'
+                : 'text-slate-600 hover:text-slate-900'
+            }`}
+          >
+            <QrCode size={14} />
+            <span>1. Konten</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => handleSwitchMobileTab('style')}
+            className={`flex items-center justify-center gap-1.5 min-h-[40px] px-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+              mobileTab === 'style'
+                ? 'bg-gradient-to-r from-violet-600 to-indigo-600 text-white shadow-xs'
+                : 'text-slate-600 hover:text-slate-900'
+            }`}
+          >
+            <Palette size={14} />
+            <span>2. Gaya</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => handleSwitchMobileTab('preview')}
+            className={`flex items-center justify-center gap-1.5 min-h-[40px] px-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+              mobileTab === 'preview'
+                ? 'bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 text-white shadow-xs'
+                : 'text-slate-600 hover:text-slate-900'
+            }`}
+          >
+            <Eye size={14} />
+            <span>Preview</span>
+            {hasReadyQr && (
+              <span
+                className={`w-2 h-2 rounded-full ${
+                  mobileTab === 'preview' ? 'bg-emerald-300' : 'bg-emerald-500'
+                }`}
+              />
+            )}
+          </button>
+        </div>
+      </nav>
+
+      <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-7 pb-24 md:pb-8">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8">
           {/* Left Panel: Editor Controls */}
-          <div className="md:col-span-6 lg:col-span-5">
+          <div
+            className={
+              mobileTab === 'preview'
+                ? 'hidden md:block md:col-span-6 lg:col-span-5'
+                : 'md:col-span-6 lg:col-span-5'
+            }
+          >
             <EditorPanel
               config={config}
               placeIdResult={placeIdResult}
+              mobileTab={mobileTab}
               onUpdate={handleUpdateConfig}
               onOpenGuide={() => setIsGuideOpen(true)}
             />
           </div>
 
-          {/* Right Panel: Sticky Live Render Preview directly on grid item */}
-          <div className="md:col-span-6 lg:col-span-7 md:sticky md:top-[84px] md:self-start">
+          {/* Right Panel: Sticky on Desktop, Kept Mounted Off-screen on Mobile Tabs for Instant Download */}
+          <div
+            className={
+              mobileTab === 'preview'
+                ? 'md:col-span-6 lg:col-span-7 md:sticky md:top-[84px] md:self-start'
+                : 'fixed -left-[9999px] top-0 pointer-events-none opacity-0 md:static md:opacity-100 md:pointer-events-auto md:col-span-6 lg:col-span-7 md:sticky md:top-[84px] md:self-start'
+            }
+          >
             <PreviewPanel
               config={config}
               qrDataUrl={activeQrDataUrl}
@@ -239,8 +317,8 @@ export function App() {
         </div>
       </main>
 
-      {/* Mobile Floating Mini-QR Dock (< 768px) */}
-      <div className="md:hidden fixed bottom-3 inset-x-3 z-30 bg-white/95 backdrop-blur-md border border-indigo-100 shadow-xl rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-3">
+      {/* Mobile Native-Style Floating Bottom Dock (< 768px) */}
+      <div className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-indigo-100 shadow-[0_-8px_24px_-12px_rgba(15,23,42,0.12)] px-3.5 pt-2.5 pb-[max(0.65rem,env(safe-area-inset-bottom))] flex items-center justify-between gap-2.5">
         <div className="flex items-center gap-2.5 min-w-0">
           <div className="w-10 h-10 rounded-xl border border-slate-200 bg-white flex items-center justify-center p-1 shrink-0">
             {activeQrDataUrl ? (
@@ -258,7 +336,7 @@ export function App() {
               {config.brandName.trim() || 'Nama Usaha Anda'}
             </p>
             <p className="text-[11px] text-slate-500 truncate">
-              {hasReadyQr ? 'QR Siap Cetak HD' : 'Menunggu QR valid'}
+              {hasReadyQr ? `Siap Cetak (${exportScale}x)` : 'Menunggu QR valid'}
             </p>
           </div>
         </div>
@@ -266,20 +344,37 @@ export function App() {
         <div className="flex items-center gap-1.5 shrink-0">
           <button
             type="button"
-            onClick={scrollToPreview}
-            className="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 text-xs font-semibold cursor-pointer"
+            onClick={() =>
+              handleSwitchMobileTab(
+                mobileTab === 'preview' ? 'content' : 'preview'
+              )
+            }
+            className="inline-flex items-center gap-1.5 min-h-[40px] px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 text-xs font-semibold cursor-pointer"
           >
-            <Eye size={14} />
-            <span>Preview</span>
+            {mobileTab === 'preview' ? (
+              <>
+                <Pencil size={13} />
+                <span>Edit</span>
+              </>
+            ) : (
+              <>
+                <Eye size={14} />
+                <span>Preview</span>
+              </>
+            )}
           </button>
           <button
             type="button"
             onClick={handleDownloadPng}
             disabled={isExporting}
-            className="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-xs font-bold shadow-sm cursor-pointer"
+            className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 disabled:opacity-60 text-white text-xs font-bold shadow-sm cursor-pointer"
           >
-            <Download size={14} />
-            <span>Unduh HD</span>
+            {isExporting ? (
+              <Loader2 size={14} className="animate-spin" />
+            ) : (
+              <Download size={14} />
+            )}
+            <span>{isExporting ? 'Proses...' : 'Unduh HD'}</span>
           </button>
         </div>
       </div>
@@ -303,7 +398,7 @@ export function App() {
       {toast && (
         <div
           role="status"
-          className="fixed bottom-20 md:bottom-5 right-5 z-50 max-w-sm flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-lg border bg-white text-xs font-semibold"
+          className="fixed bottom-20 inset-x-4 sm:inset-x-auto sm:bottom-5 sm:right-5 z-50 sm:max-w-sm flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-lg border bg-white text-xs font-semibold"
           style={{
             borderColor:
               toast.type === 'error'
@@ -322,7 +417,7 @@ export function App() {
           {toast.type === 'info' && (
             <Info size={16} className="text-blue-600 shrink-0" />
           )}
-          <span className="text-slate-800">{toast.message}</span>
+          <span className="text-slate-800 flex-1">{toast.message}</span>
           <button
             type="button"
             onClick={() => setToast(null)}

@@ -97,7 +97,7 @@ export const StepContentQr: React.FC<StepContentQrProps> = ({
   return (
     <section className="bg-white/95 rounded-3xl border border-blue-100/90 shadow-[0_8px_30px_rgb(15,23,42,0.04)] overflow-hidden">
       {/* Header Wash */}
-      <div className="bg-gradient-to-r from-blue-50/80 via-indigo-50/40 to-transparent px-5 sm:px-6 py-4 border-b border-slate-100">
+      <div className="bg-gradient-to-r from-blue-50/80 via-indigo-50/40 to-transparent px-4 sm:px-6 py-3.5 sm:py-4 border-b border-slate-100">
         <div className="flex items-center gap-3">
           <span className="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 text-white text-xs font-extrabold shadow-sm shadow-blue-500/25">
             1
@@ -113,13 +113,13 @@ export const StepContentQr: React.FC<StepContentQrProps> = ({
         </div>
       </div>
 
-      <div className="p-5 sm:p-6 space-y-5">
+      <div className="p-4 sm:p-6 space-y-5">
         {/* Mode Switcher */}
         <div className="grid grid-cols-2 gap-1.5 p-1 bg-slate-100/90 rounded-2xl border border-slate-200/70">
           <button
             type="button"
             onClick={() => handleModeSwitch('auto')}
-            className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+            className={`flex items-center justify-center gap-1.5 sm:gap-2 min-h-[44px] py-2.5 px-2.5 sm:px-3 rounded-xl text-[11.5px] sm:text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
               config.qrMode === 'auto'
                 ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-sm shadow-blue-600/20'
                 : 'text-slate-600 hover:text-slate-900'
@@ -131,7 +131,7 @@ export const StepContentQr: React.FC<StepContentQrProps> = ({
           <button
             type="button"
             onClick={() => handleModeSwitch('upload')}
-            className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+            className={`flex items-center justify-center gap-1.5 sm:gap-2 min-h-[44px] py-2.5 px-2.5 sm:px-3 rounded-xl text-[11.5px] sm:text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
               config.qrMode === 'upload'
                 ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-sm shadow-blue-600/20'
                 : 'text-slate-600 hover:text-slate-900'
@@ -181,7 +181,7 @@ export const StepContentQr: React.FC<StepContentQrProps> = ({
               value={config.placeIdInput}
               onChange={(e) => onUpdate({ placeIdInput: e.target.value })}
               placeholder="Contoh: ChIJN1t_tDeuEmsRUsoyG83frY4 atau tempel URL"
-              className={`w-full px-3.5 py-2.5 rounded-xl border text-sm font-mono transition-all focus:outline-none focus:ring-4 ${
+              className={`w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border text-base sm:text-sm font-mono transition-all focus:outline-none focus:ring-4 ${
                 placeIdResult.error
                   ? 'border-rose-300 bg-rose-50/40 text-rose-900 focus:ring-rose-500/10 focus:border-rose-400'
                   : 'border-slate-200/90 bg-white hover:border-blue-300 text-slate-800 focus:ring-blue-500/10 focus:border-blue-500'
@@ -199,7 +199,7 @@ export const StepContentQr: React.FC<StepContentQrProps> = ({
               </div>
             ) : (
               <div className="rounded-xl border border-emerald-200/80 bg-gradient-to-r from-emerald-50/90 to-teal-50/60 px-3.5 py-2.5 space-y-2">
-                <div className="flex items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-800">
                     <CheckCircle2 size={14} className="text-emerald-600 shrink-0" />
                     <span>Tautan Ulasan Aktif</span>
@@ -414,7 +414,7 @@ export const StepContentQr: React.FC<StepContentQrProps> = ({
             value={config.brandName}
             onChange={(e) => onUpdate({ brandName: e.target.value })}
             placeholder="Contoh: Kopi Senja Nusantara"
-            className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200/90 bg-white hover:border-blue-300 text-sm font-medium text-slate-900 focus:outline-none focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 transition-all"
+            className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border border-slate-200/90 bg-white hover:border-blue-300 text-base sm:text-sm font-medium text-slate-900 focus:outline-none focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 transition-all"
           />
         </div>
 
@@ -439,15 +439,15 @@ export const StepContentQr: React.FC<StepContentQrProps> = ({
             value={config.ctaText}
             onChange={(e) => onUpdate({ ctaText: e.target.value })}
             placeholder="Scan di sini untuk berikan kami bintang 5!"
-            className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200/90 bg-white hover:border-blue-300 text-sm text-slate-900 focus:outline-none focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 transition-all"
+            className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border border-slate-200/90 bg-white hover:border-blue-300 text-base sm:text-sm text-slate-900 focus:outline-none focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 transition-all"
           />
-          <div className="flex flex-wrap gap-1.5">
+          <div className="flex overflow-x-auto no-scrollbar sm:flex-wrap gap-1.5 pb-1">
             {CTA_PRESETS.slice(0, 3).map((preset, idx) => (
               <button
                 key={preset}
                 type="button"
                 onClick={() => onUpdate({ ctaText: preset })}
-                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full border text-[11px] font-medium transition-colors cursor-pointer ${
+                className={`shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 sm:py-1 rounded-full border text-[11px] font-medium transition-colors cursor-pointer ${
                   CTA_PILL_STYLES[idx % CTA_PILL_STYLES.length]
                 }`}
               >
@@ -477,7 +477,7 @@ export const StepContentQr: React.FC<StepContentQrProps> = ({
                   FONT_OPTIONS.find((f) => f.name === config.fontFamily)?.family ??
                   'inherit',
               }}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200/90 bg-white hover:border-blue-300 text-sm font-medium text-slate-900 focus:outline-none focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 cursor-pointer transition-all"
+              className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border border-slate-200/90 bg-white hover:border-blue-300 text-base sm:text-sm font-medium text-slate-900 focus:outline-none focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 cursor-pointer transition-all"
             >
               {FONT_OPTIONS.map((font) => (
                 <option
@@ -512,7 +512,7 @@ export const StepContentQr: React.FC<StepContentQrProps> = ({
             </div>
             <label
               htmlFor="text-color-input"
-              className="flex items-center gap-2.5 px-3 py-2 rounded-xl border border-slate-200/90 bg-white hover:border-blue-300 cursor-pointer transition-all"
+              className="flex items-center gap-2.5 min-h-[44px] px-3 py-2 rounded-xl border border-slate-200/90 bg-white hover:border-blue-300 cursor-pointer transition-all"
             >
               <input
                 id="text-color-input"

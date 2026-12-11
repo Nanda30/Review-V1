@@ -57,14 +57,16 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
     if (!el) return;
 
     const updateScale = () => {
-      const availableWidth = el.clientWidth - 36;
+      if (el.clientWidth < 100) return;
+      const padX = window.innerWidth < 640 ? 24 : 36;
+      const availableWidth = el.clientWidth - padX;
       const scaleW = availableWidth > 0 ? availableWidth / baseWidth : 1;
 
       const isDesktopSticky = window.innerWidth >= 768;
       const availableHeight = Math.max(320, window.innerHeight - 235);
       const scaleH = isDesktopSticky ? availableHeight / baseHeight : 1;
 
-      const nextScale = Math.max(0.56, Math.min(1, scaleW, scaleH));
+      const nextScale = Math.max(0.45, Math.min(1, scaleW, scaleH));
       setPreviewScale(Number(nextScale.toFixed(3)));
     };
 
@@ -85,7 +87,7 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
     <div id="live-preview-section" className="space-y-4">
       <div className="bg-white/95 backdrop-blur-sm rounded-3xl border border-indigo-100/90 shadow-[0_12px_36px_-12px_rgba(37,99,235,0.14)] overflow-hidden">
         {/* Top Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 border-b border-indigo-100/70 bg-gradient-to-r from-white via-indigo-50/30 to-blue-50/40">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 px-4 sm:px-5 py-3.5 border-b border-indigo-100/70 bg-gradient-to-r from-white via-indigo-50/30 to-blue-50/40">
           <div>
             <div className="flex items-center gap-2">
               <span className="relative flex h-2.5 w-2.5">
@@ -99,9 +101,9 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 w-full sm:w-auto">
             <div
-              className="inline-flex items-center p-0.5 rounded-xl bg-indigo-50/80 border border-indigo-100"
+              className="grid grid-cols-3 sm:inline-flex items-center p-0.5 rounded-xl bg-indigo-50/80 border border-indigo-100 w-full sm:w-auto"
               role="group"
               aria-label="Resolusi Ekspor PNG"
             >
@@ -125,7 +127,7 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
               type="button"
               onClick={onDownloadPng}
               disabled={isExporting}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 hover:from-blue-700 hover:via-indigo-700 hover:to-violet-700 disabled:opacity-60 text-white text-xs sm:text-sm font-bold shadow-md shadow-indigo-600/25 transition-all cursor-pointer disabled:cursor-wait"
+              className="w-full sm:w-auto min-h-[44px] sm:min-h-0 inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 hover:from-blue-700 hover:via-indigo-700 hover:to-violet-700 disabled:opacity-60 text-white text-xs sm:text-sm font-bold shadow-md shadow-indigo-600/25 transition-all cursor-pointer disabled:cursor-wait"
             >
               {isExporting ? (
                 <>
@@ -156,7 +158,7 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
         {/* Studio Stage */}
         <div
           ref={stageRef}
-          className="studio-grid-bg relative px-4 py-5 sm:p-6 flex items-center justify-center overflow-x-hidden"
+          className="studio-grid-bg relative px-3 py-4 sm:p-6 flex items-center justify-center overflow-x-hidden"
         >
           {/* Ambient dynamic halo (outside cardRef so never exported in PNG) */}
           <div
@@ -187,7 +189,7 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
         </div>
 
         {/* Print & Scannability Footer */}
-        <div className="px-5 py-3 bg-gradient-to-r from-slate-50/90 via-indigo-50/30 to-slate-50/90 border-t border-indigo-100/70 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div className="px-4 sm:px-5 py-3 bg-gradient-to-r from-slate-50/90 via-indigo-50/30 to-slate-50/90 border-t border-indigo-100/70 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 sm:gap-2 text-xs">
           <div className="flex flex-wrap items-center gap-3 text-slate-600">
             <span className="inline-flex items-center gap-1.5 font-semibold">
               <Printer size={14} className="text-indigo-600" />
